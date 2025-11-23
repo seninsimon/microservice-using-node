@@ -7,10 +7,11 @@ async function runTests() {
 
     // 1. Create User
     console.log('\n1. Creating User...');
+    const randomId = Math.floor(Math.random() * 10000);
     const userRes = await fetch(`${baseUrl}/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'senin User', email: 'senin@example.com' })
+        body: JSON.stringify({ name: `Test User ${randomId}`, email: `test${randomId}@example.com` })
     });
     const user = await userRes.json();
     console.log('User Created:', user);
