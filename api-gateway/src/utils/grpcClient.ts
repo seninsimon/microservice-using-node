@@ -12,18 +12,7 @@ export const createGrpcClient = (protoPath: string, serviceName: string, address
     });
 
     const proto = grpc.loadPackageDefinition(packageDefinition)[serviceName] as any;
-    // Capitalize the service name for the constructor (e.g., 'user' -> 'UserService')
-    // Assuming the service name in proto is 'UserService' or 'OrderService'
-    // But in the original code:
-    // const userProto = grpc.loadPackageDefinition(userPackageDefinition).user as any;
-    // const userServiceClient = new userProto.UserService(...)
 
-    // Let's adjust to match the specific structure or make it generic enough.
-    // In the original server.ts:
-    // const userProto = grpc.loadPackageDefinition(userPackageDefinition).user as any;
-    // const userServiceClient = new userProto.UserService('localhost:50051', grpc.credentials.createInsecure());
-
-    // So the package name is 'user' (lowercase) and service is 'UserService'.
 
     return new proto[serviceName.charAt(0).toUpperCase() + serviceName.slice(1) + 'Service'](address, grpc.credentials.createInsecure());
 };
@@ -32,12 +21,7 @@ export const createGrpcClient = (protoPath: string, serviceName: string, address
 const USER_PROTO_PATH = path.join(__dirname, '../proto/user.proto');
 const ORDER_PROTO_PATH = path.join(__dirname, '../proto/order.proto');
 
-// We need to load the package definition slightly differently to match the original exactly if we want to be safe.
-// Original:
-// const userProto = grpc.loadPackageDefinition(userPackageDefinition).user as any;
-// const userServiceClient = new userProto.UserService(...)
 
-// Let's just export the specific clients to be safe and simple.
 
 const loadProto = (filePath: string) => {
     return protoLoader.loadSync(filePath, {
